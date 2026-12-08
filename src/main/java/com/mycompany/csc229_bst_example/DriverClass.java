@@ -26,5 +26,18 @@ public class DriverClass {
         bst.inOrderTraversal();
         
         bst.print();
+
+
+        System.out.println("\n-------------------");
+        System.out.println("Pre Order Traversal");
+        bst.preOrderTraversal();
+
+        System.out.println("\n-------------------");
+        System.out.println("Height of tree: " + bst.findHeight());
+
+        System.out.println("\n-------------------");
+        System.out.println("Depth of 8: " + bst.getDepth(new BstNode(8)));
+        System.out.println("Depth of 7: " + bst.getDepth(new BstNode(7)));
+        System.out.println("Depth of 13: " + bst.getDepth(new BstNode(13)));
     }
 }

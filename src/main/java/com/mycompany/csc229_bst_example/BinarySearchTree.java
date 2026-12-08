@@ -57,31 +57,88 @@ public class BinarySearchTree {
     private void doInOrder(BstNode root) {
 
         // ToDo 1: complete InOrder Traversal
+        if (root != null)
+        {
+            doInOrder(root.getLeft());
+            System.out.println(root.getData());
+            doInOrder(root.getRight());
+        }
 
-        
+
+
+
 
     }
         public void preOrderTraversal() {
+        // ToDo 2: complete the pre-order travesal .
         doPreOrder(this.root);
-        // ToDo 2: complete the pre-order travesal . 
     }
+
+    private void doPreOrder(BstNode root)
+    {
+        if (root != null) {
+            System.out.println(root.getData());
+            doPreOrder(root.getLeft());
+            doPreOrder(root.getRight());
+        }
+
+    }
+
+
 
     public Integer findHeight() {
 
         // ToDo 3: Find the height of a tree
+
+        return height(this.root);
     }
 
-    
+    private int height(BstNode root)
+    {
+        if (root == null)
+        {
+            return -1;
+        }
+
+        return 1 + Math.max(height(root.getLeft()), height(root.getRight()));
+    }
 
     public int getDepth(BstNode node) {
-        //ToDo 4: complete getDepth of a node 
+        //ToDo 4: complete getDepth of a node
+        if (node == null) return -1;
+        BstNode current = this.root;
+        int depth = 0;
+
+        while (current != null)
+        {
+            if (node.getData().equals(current.getData()))
+            {
+                return depth;
+            }
+
+            current = (node.getData() < current.getData()) ? current.getLeft() : current.getRight();
+            depth++;
+        }
+
+        return -1;
+
+
     }
-    
-   public void print() {
-       System.out.println("\n==== BST Print ===== \n");
-        print("", root, false);
-        // ToDo 5: complete the print of the BST
+
+
+    public void print()
+    {
+        System.out.println("\n==== BST Print ===== \n");
+        print("", root, false);   // <-- this calls a 3-parameter print
     }
+
+
+   private void print(String prefix, BstNode node, boolean isleft) {
+       if(node == null) return;
+       print(prefix + "    ", node.getRight(), false);
+       System.out.println(prefix + node.getData());
+       print(prefix + "    ", node.getLeft(), true);
+   }
 
 
 }
